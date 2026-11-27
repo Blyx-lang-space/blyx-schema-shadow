@@ -1,0 +1,6 @@
+create_shadow
+compare_tables
+recopy_rows
+compare_tables
+lock_cutover
+rename_tables

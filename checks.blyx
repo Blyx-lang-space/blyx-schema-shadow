@@ -1,0 +1,41 @@
+use std::cli;
+use vendor::schema_shadow::schema_shadow;
+
+fn main() {
+    let mut state = schema_shadow_start();
+    state = schema_shadow_step(state, "stage", 4.0);
+    println!(schema_shadow_command(state));
+    state = schema_shadow_step(state, "copied", 4.0);
+    println!(schema_shadow_command(state));
+    state = schema_shadow_step(state, "mismatch", 2.0);
+    println!(schema_shadow_command(state));
+    state = schema_shadow_step(state, "copied", 2.0);
+    println!(schema_shadow_command(state));
+    state = schema_shadow_step(state, "match", 0.0);
+    println!(schema_shadow_command(state));
+    state = schema_shadow_step(state, "switch", 0.0);
+    println!(schema_shadow_command(state));
+    println!(len(schema_shadow_step([], "bad", 0.0)));
+    println!(schema_shadow_command(schema_shadow_step(schema_shadow_start(), "unrecognized", 0.0)));
+    println!(len(schema_shadow_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "stage");
+    events = args_push(events, "copied");
+    events = args_push(events, "mismatch");
+    events = args_push(events, "copied");
+    events = args_push(events, "match");
+    events = args_push(events, "switch");
+    println!(schema_shadow_command(schema_shadow_replay(events, [4, 4, 2, 2, 0, 0])));
+    let branch_0 = schema_shadow_step([0, 0, 0], "stage", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && schema_shadow_command(branch_0) == "create_shadow");
+    let branch_1 = schema_shadow_step([1, 2, 0], "copied", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && schema_shadow_command(branch_1) == "checkpoint_rows");
+    let branch_2 = schema_shadow_step([1, 0, 0], "copied", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && schema_shadow_command(branch_2) == "compare_tables");
+    let branch_3 = schema_shadow_step([2, 0, 0], "mismatch", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && schema_shadow_command(branch_3) == "recopy_rows");
+    let branch_4 = schema_shadow_step([2, 0, 0], "match", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && schema_shadow_command(branch_4) == "lock_cutover");
+    let branch_5 = schema_shadow_step([3, 0, 0], "switch", 0.0);
+    println!(at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && schema_shadow_command(branch_5) == "rename_tables");
+}

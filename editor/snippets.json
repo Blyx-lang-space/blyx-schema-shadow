@@ -1,0 +1,27 @@
+{
+  "schema_shadow_start": {
+    "prefix": "schema_shadow_start",
+    "body": "schema_shadow_start()",
+    "description": "Schema Shadow \u00b7 Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish."
+  },
+  "schema_shadow_step": {
+    "prefix": "schema_shadow_step",
+    "body": "schema_shadow_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Schema Shadow \u00b7 Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish."
+  },
+  "schema_shadow_command": {
+    "prefix": "schema_shadow_command",
+    "body": "schema_shadow_command(${1:snapshot})",
+    "description": "Schema Shadow \u00b7 Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish."
+  },
+  "schema_shadow_replay": {
+    "prefix": "schema_shadow_replay",
+    "body": "schema_shadow_replay(${1:events}, ${2:values})",
+    "description": "Schema Shadow \u00b7 Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish."
+  },
+  "Import schema_shadow": {
+    "prefix": "use_schema_shadow",
+    "body": "use vendor::schema_shadow::schema_shadow;",
+    "description": "Import the installed Schema Shadow module"
+  }
+}

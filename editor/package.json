@@ -1,0 +1,28 @@
+{
+  "name": "blyx-schema-shadow",
+  "displayName": "Schema Shadow for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/schema_shadow.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-schema-shadow.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
