@@ -2,7 +2,9 @@
 
 Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish.
 
-Data systems and queues · framework · 0.1.1
+Data systems and queues · framework · 0.1.2
+
+Framework bird: Great crested grebe.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- stage 4 copied 4 mismatch 2 copied 2 match 0 switc
 ## Try the published project
 
 ```sh
-nest demo schema_shadow@0.1.1
+nest demo schema_shadow@0.1.2
 blyxc native-run schema_shadow-demo/main.blyx
 ```
 
-Install with `nest add schema_shadow@0.1.1` and import `vendor::schema_shadow::schema_shadow`.
+Install with `nest add schema_shadow@0.1.2` and import `vendor::schema_shadow::schema_shadow`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

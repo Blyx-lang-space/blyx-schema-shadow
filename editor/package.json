@@ -2,7 +2,7 @@
   "name": "blyx-schema-shadow",
   "displayName": "Schema Shadow for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Protect a shadow-table cutover until the declared row backfill and an explicit consistency check finish.",
   "license": "MIT",
   "engines": {
