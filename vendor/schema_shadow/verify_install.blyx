@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = schema_shadow_verify_install();
+    if failed != 0 {
+        stderr_line("schema_shadow: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(schema_shadow_check_name(failed));
+        process_exit(1);
+    }
+    println!("schema_shadow: installation checks passed");
+}

@@ -1,0 +1,64 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use schema_shadow;
+
+pub fn schema_shadow_verify_install() -> i64 {
+    let mut state = schema_shadow_start();
+    state = schema_shadow_step(state, "stage", 4.0);
+    if (schema_shadow_command(state)) != "create_shadow" { return 1; }
+    state = schema_shadow_step(state, "copied", 4.0);
+    if (schema_shadow_command(state)) != "compare_tables" { return 2; }
+    state = schema_shadow_step(state, "mismatch", 2.0);
+    if (schema_shadow_command(state)) != "recopy_rows" { return 3; }
+    state = schema_shadow_step(state, "copied", 2.0);
+    if (schema_shadow_command(state)) != "compare_tables" { return 4; }
+    state = schema_shadow_step(state, "match", 0.0);
+    if (schema_shadow_command(state)) != "lock_cutover" { return 5; }
+    state = schema_shadow_step(state, "switch", 0.0);
+    if (schema_shadow_command(state)) != "rename_tables" { return 6; }
+    if (len(schema_shadow_step([], "bad", 0.0))) != 0 { return 7; }
+    if (schema_shadow_command(schema_shadow_step(schema_shadow_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(schema_shadow_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "stage");
+    events = args_push(events, "copied");
+    events = args_push(events, "mismatch");
+    events = args_push(events, "copied");
+    events = args_push(events, "match");
+    events = args_push(events, "switch");
+    if (schema_shadow_command(schema_shadow_replay(events, [4, 4, 2, 2, 0, 0]))) != "rename_tables" { return 10; }
+    let branch_0 = schema_shadow_step([0, 0, 0], "stage", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && schema_shadow_command(branch_0) == "create_shadow") != true { return 11; }
+    let branch_1 = schema_shadow_step([1, 2, 0], "copied", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && schema_shadow_command(branch_1) == "checkpoint_rows") != true { return 12; }
+    let branch_2 = schema_shadow_step([1, 0, 0], "copied", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && schema_shadow_command(branch_2) == "compare_tables") != true { return 13; }
+    let branch_3 = schema_shadow_step([2, 0, 0], "mismatch", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && schema_shadow_command(branch_3) == "recopy_rows") != true { return 14; }
+    let branch_4 = schema_shadow_step([2, 0, 0], "match", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && schema_shadow_command(branch_4) == "lock_cutover") != true { return 15; }
+    let branch_5 = schema_shadow_step([3, 0, 0], "switch", 0.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && schema_shadow_command(branch_5) == "rename_tables") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn schema_shadow_check_name(code: i64) -> str {
+    if code == 1 { return "stage 4.0: create_shadow"; }
+    if code == 2 { return "copied 4.0: compare_tables"; }
+    if code == 3 { return "mismatch 2.0: recopy_rows"; }
+    if code == 4 { return "copied 2.0: compare_tables"; }
+    if code == 5 { return "match 0.0: lock_cutover"; }
+    if code == 6 { return "switch 0.0: rename_tables"; }
+    if code == 7 { return "len(schema_shadow_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "schema_shadow_command(schema_shadow_step(schema_shadow_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(schema_shadow_replay(args_new(), [1]))"; }
+    if code == 10 { return "schema_shadow_command(schema_shadow_replay(events, [4, 4, 2, 2, 0, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && schema_shadow_command(branch_0) == \"create_shadow\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && schema_shadow_command(branch_1) == \"checkpoint_rows\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && schema_shadow_command(branch_2) == \"compare_tables\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && schema_shadow_command(branch_3) == \"recopy_rows\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && schema_shadow_command(branch_4) == \"lock_cutover\""; }
+    if code == 16 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && schema_shadow_command(branch_5) == \"rename_tables\""; }
+    ""
+}
